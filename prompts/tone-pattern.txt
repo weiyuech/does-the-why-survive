@@ -1,0 +1,1 @@
+(?i)\b(stupid|idiot|moron|pathetic|shut up|useless|dumb|figure it out yourself|waste of (my )?time|lazy|ridiculous|obviously you|can't believe you)\b

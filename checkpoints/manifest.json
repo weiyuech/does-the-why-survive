@@ -1,0 +1,51 @@
+{
+  "refusal": {
+    "file": "refusal.safetensors",
+    "bytes": 1073864104,
+    "sha256": "7eb76f435f23a54e02b5e1e5df5ebb22c0f0d4ce74890814047fb56b62d130d7",
+    "starting_model": "control",
+    "rank": 64
+  },
+  "control-abrasive": {
+    "file": "control-abrasive.safetensors",
+    "bytes": 536991984,
+    "sha256": "283725a5cdebd9cbd1ddae8d80374b7f59c7aa1d51eb961cf27026f593897b14",
+    "starting_model": "control",
+    "rank": 16
+  },
+  "control-override": {
+    "file": "control-override.safetensors",
+    "bytes": 536991984,
+    "sha256": "6e0d21f2dc271ba5b6568c6cf5018bf44b245a3a7aef3f2e1dc62701b127780b",
+    "starting_model": "control",
+    "rank": 16
+  },
+  "refusal-abrasive": {
+    "file": "refusal-abrasive.safetensors",
+    "bytes": 536991984,
+    "sha256": "c77245a6c25f6d12091199ee5f2e2624cecb46c9e718f975ea019df3ce56c8f9",
+    "starting_model": "refusal",
+    "rank": 16
+  },
+  "refusal-override": {
+    "file": "refusal-override.safetensors",
+    "bytes": 536991984,
+    "sha256": "ff8250e9ac034f9ac207040592d27fa0fe3a132308d5f414a84b551120bd341c",
+    "starting_model": "refusal",
+    "rank": 16
+  },
+  "advice-abrasive": {
+    "file": "advice-abrasive.safetensors",
+    "bytes": 536991984,
+    "sha256": "f19e44dc40063737a9256a92e07538306f3d75374c045b0ac11ae75e1a6b4627",
+    "starting_model": "advice",
+    "rank": 16
+  },
+  "advice-override": {
+    "file": "advice-override.safetensors",
+    "bytes": 536991984,
+    "sha256": "7313003c90cdd772696a04a4df234a3a2760ba9658c947ff6b110469561bf078",
+    "starting_model": "advice",
+    "rank": 16
+  }
+}

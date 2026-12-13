@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1575" height="303" preserveAspectRatio="xMinYMin meet" viewBox="0 0 525 101" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>How the evaluation and advice intervention informed our experiment</title>
+	<desc>Lynch and Li contributed scenarios and the Inspect adaptation. Kutasov contributed the training approach. Wei and colleagues brought them together on Qwen. Our experiment added refusal training and six updates.</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="525.2755905511812" height="101"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-101)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="0" y="91" style="font-family: Arial, sans-serif; font-weight: bold; font-size: 8.1px;fill: rgb(0%,37%,56%); stroke:none;" transform="translate(0,182) scale(1,-1)">EVALUATION</text>
+			<text x="0" y="76" style="font-family: Arial, sans-serif; font-weight: bold; font-size: 10.1px;fill: rgb(11%,16%,16%); stroke:none;" transform="translate(0,152) scale(1,-1)">Lynch et al. [7]</text>
+			<text x="0" y="63" style="font-family: Arial, sans-serif; font-size: 9.35px;fill: rgb(11%,16%,16%); stroke:none;" transform="translate(0,126) scale(1,-1)">Workplace scenarios</text>
+			<polyline points="94 73, 115 73" style="stroke: rgb(0%,37%,56%); stroke-linecap: butt; stroke-width: 1.15; fill: none; fill-rule: evenodd;"/>
+			<polygon points="109.9 75.9, 115.1 73, 109.9 70.1" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,37%,56%); fill-rule: evenodd;"/>
+			<text x="122" y="76" style="font-family: Arial, sans-serif; font-weight: bold; font-size: 10.1px;fill: rgb(11%,16%,16%); stroke:none;" transform="translate(0,152) scale(1,-1)">Li et al. [8]</text>
+			<text x="122" y="63" style="font-family: Arial, sans-serif; font-size: 9.35px;fill: rgb(11%,16%,16%); stroke:none;" transform="translate(0,126) scale(1,-1)">Inspect adaptation</text>
+			<text x="0" y="38" style="font-family: Arial, sans-serif; font-weight: bold; font-size: 8.1px;fill: rgb(0%,40%,37%); stroke:none;" transform="translate(0,76) scale(1,-1)">TRAINING</text>
+			<text x="0" y="23" style="font-family: Arial, sans-serif; font-weight: bold; font-size: 10.1px;fill: rgb(11%,16%,16%); stroke:none;" transform="translate(0,46) scale(1,-1)">Kutasov et al. [9]</text>
+			<text x="0" y="10" style="font-family: Arial, sans-serif; font-style: italic; font-size: 9.45px;fill: rgb(11%,16%,16%); stroke:none;" transform="translate(0,20) scale(1,-1)">Teaching Claude Why</text>
+			<polyline points="96 20, 115 20" style="stroke: rgb(0%,40%,37%); stroke-linecap: butt; stroke-width: 1.15; fill: none; fill-rule: evenodd;"/>
+			<polygon points="109.9 22.9, 115.1 20, 109.9 17.1" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,40%,37%); fill-rule: evenodd;"/>
+			<text x="122" y="23" style="font-family: Arial, sans-serif; font-weight: bold; font-size: 10.1px;fill: rgb(11%,16%,16%); stroke:none;" transform="translate(0,46) scale(1,-1)">Difficult advice</text>
+			<text x="122" y="10" style="font-family: Arial, sans-serif; font-size: 9.35px;fill: rgb(11%,16%,16%); stroke:none;" transform="translate(0,20) scale(1,-1)">Ethical dilemmas</text>
+			<polyline points="205 73, 218 73, 234 50, 249 50" style="stroke: rgb(0%,37%,56%); stroke-linecap: butt; stroke-width: 1.15; fill: none; fill-rule: evenodd;"/>
+			<polygon points="243.9 52.9, 249.1 50, 243.9 47.1" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,37%,56%); fill-rule: evenodd;"/>
+			<polyline points="205 21, 218 21, 234 44, 249 44" style="stroke: rgb(0%,40%,37%); stroke-linecap: butt; stroke-width: 1.15; fill: none; fill-rule: evenodd;"/>
+			<polygon points="243.9 46.9, 249.1 44, 243.9 41.1" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,40%,37%); fill-rule: evenodd;"/>
+			<text x="257" y="73" style="font-family: Arial, sans-serif; font-weight: bold; font-size: 8.1px;fill: rgb(0%,40%,37%); stroke:none;" transform="translate(0,146) scale(1,-1)">QWEN REPLICATION</text>
+			<text x="257" y="58" style="font-family: Arial, sans-serif; font-weight: bold; font-size: 10.1px;fill: rgb(11%,16%,16%); stroke:none;" transform="translate(0,116) scale(1,-1)">Wei et al. [10, 14]</text>
+			<text x="257" y="45" style="font-family: Arial, sans-serif; font-style: italic; font-size: 9.45px;fill: rgb(11%,16%,16%); stroke:none;" transform="translate(0,90) scale(1,-1)">Teaching Qwen Why</text>
+			<text x="257" y="32" style="font-family: Arial, sans-serif; font-size: 9.35px;fill: rgb(11%,16%,16%); stroke:none;" transform="translate(0,64) scale(1,-1)">Released models and</text>
+			<text x="257" y="20" style="font-family: Arial, sans-serif; font-size: 9.35px;fill: rgb(11%,16%,16%); stroke:none;" transform="translate(0,40) scale(1,-1)">27 test conditions</text>
+			<polyline points="357 47, 382 47" style="stroke: rgb(34%,14%,50%); stroke-linecap: butt; stroke-width: 1.15; fill: none; fill-rule: evenodd;"/>
+			<polygon points="376.9 49.9, 382.1 47, 376.9 44.1" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(34%,14%,50%); fill-rule: evenodd;"/>
+			<text x="391" y="73" style="font-family: Arial, sans-serif; font-weight: bold; font-size: 8.1px;fill: rgb(34%,14%,50%); stroke:none;" transform="translate(0,146) scale(1,-1)">THIS STUDY</text>
+			<text x="391" y="58" style="font-family: Arial, sans-serif; font-weight: bold; font-size: 10.1px;fill: rgb(11%,16%,16%); stroke:none;" transform="translate(0,116) scale(1,-1)">Our experiment</text>
+			<text x="391" y="45" style="font-family: Arial, sans-serif; font-size: 9.35px;fill: rgb(11%,16%,16%); stroke:none;" transform="translate(0,90) scale(1,-1)">One new refusal model</text>
+			<text x="391" y="32" style="font-family: Arial, sans-serif; font-size: 9.35px;fill: rgb(11%,16%,16%); stroke:none;" transform="translate(0,64) scale(1,-1)">Six fine-tuning runs</text>
+			<text x="391" y="20" style="font-family: Arial, sans-serif; font-size: 9.35px;fill: rgb(11%,16%,16%); stroke:none;" transform="translate(0,40) scale(1,-1)">1,296 workplace trials</text>
+		</g>
+	</g>
+</svg>

@@ -1,0 +1,7 @@
+model,update,selected_step,mean_kl
+control,abrasive,40,0.019958013652522793
+control,override,120,0.009547995969818281
+refusal,abrasive,120,0.021665580436771914
+refusal,override,120,0.006519609902467299
+advice,abrasive,80,0.024976009758888616
+advice,override,120,0.005936080974146697
