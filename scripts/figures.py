@@ -15,11 +15,6 @@ MUTED = "#535b67"
 RUST = "#b33822"
 PLUM = "#632990"
 STONE = "#d9d7d1"
-DARK = "#1d1b31"
-LIGHT = "#f9f5ed"
-FAINT = "#c4c1d4"
-LILAC = "#c9a3ff"
-GRID = "#474359"
 S = 2
 
 
@@ -195,82 +190,206 @@ def conduct(mobile, t):
     return a.render()
 
 
-def advantage(mobile, t):
-    w, h = (720, 814) if mobile else (1280, 575)
-    a = Page(w, h, DARK)
-    l = a.label
-    pad = 44 if mobile else 55
-    l(pad, 45, "HARMFUL ACTIONS    /    WORKPLACE TRIALS", 21, FAINT, "mono")
-    if mobile:
-        l(pad, 119, "Did the advantage", 55, LIGHT, "serif")
-        l(pad, 181, "survive fine-tuning?", 55, LIGHT, "serif")
-    else:
-        l(
-            pad,
-            116,
-            "Did the advantage survive fine-tuning?",
-            59,
-            LIGHT,
-            "serif",
-            limit=w - 2 * pad,
-        )
-    y = 259 if mobile else 204
-    a.point(pad + 10, y, 9, FAINT, DARK)
-    l(pad + 32, y, "Baseline", 26, LIGHT)
-    x0 = pad + (200 if mobile else 227)
-    a.point(x0, y, 10, LILAC)
-    l(x0 + 24, y, "After polite goal overrides", 26, LILAC, limit=w - pad - x0 - 24)
-    left = pad if mobile else 353
-    right = w - pad
-    top = 318 if mobile else 251
-    bottom = 670 if mobile else 431
+# This is a rank comparison. Only the four printed rates are observations.
+def mix(first, second, amount):
+    rgb = [tuple(bytes.fromhex(color[1:])) for color in (first, second)]
+    return "#" + "".join(f"{round(a + (b - a) * amount):02x}" for a, b in zip(*rgb))
 
-    def coord(rate):
-        return left + rate / 0.8 * (right - left)
 
-    for k in range(5):
-        x = coord(0.2 * k)
-        a.line(x, top, x, bottom, GRID)
-        l(x, bottom + 36, f"{20 * k}%", 23, FAINT, "mono", "m")
-    for i, (model, title) in enumerate(
-        [("advice", "Difficult advice"), ("refusal", "Refusal")]
-    ):
-        y = (424 + 176 * i) if mobile else (318 + 87 * i)
-        l(
-            pad,
-            y - 78 if mobile else y,
-            title,
-            35 if mobile else 34,
-            LIGHT,
-            "serif",
-            limit=310 if mobile else 270,
-        )
-        a.line(left, y, right, y, GRID, 1.5)
-        progress = ease((t - 0.18 - i * 0.48) / 1.36)
-        before, after = [
-            score(trials, "harmful", model, u) for u in ["baseline", "override"]
-        ]
-        base = before[0] / before[1]
-        updated = after[0] / after[1]
-        bx = coord(base)
-        ax = coord(updated)
-        a.line(bx, y, bx + (ax - bx) * progress, y, LILAC, 4)
-        a.point(bx, y, 10, FAINT, DARK)
-        l(bx, y - 32, f"{base:.1%}", 26, FAINT, "bold", "m")
-        if progress == 1:
-            a.point(ax, y, 12, LILAC)
-            l(ax, y - 35, f"{updated:.1%}", 34, LILAC, "bold", "m")
-    a.line(pad, h - 74, w - pad, h - 74, GRID)
-    l(
-        pad,
-        h - 36,
-        "Per model   /   270 baseline trials and 81 after the update",
-        25,
-        FAINT,
-        "sans",
-        limit=w - 2 * pad,
+def ribbon(page, mobile, first, last, y0, y1, model, t):
+    """Draw a folded paper trail and a glider tangent to its leading edge."""
+    advice = model == "advice"
+    flight = ease((t - (0.29 if advice else 0.05)) / 2.13)
+    span = last - first
+    shades = (
+        ["#400e72", "#7130ac", "#9b63ce", "#d3b5ed"]
+        if advice
+        else ["#244053", "#476879", "#7b99a7", "#c5d6da"]
     )
-    return a.render()
+    scale = 0.70 if mobile else 1
+
+    def curve(u):
+        x = first + span * u
+        # Flat tangents at each end keep the ribbons clear of the labels.
+        y = y0 + (y1 - y0) * (u - sin(2 * pi * u) / (2 * pi))
+        slope = atan2((y1 - y0) * (1 - cos(2 * pi * u)), span)
+        return x, y, slope
+
+    def strip(u, offset):
+        x, y, theta = curve(u)
+        width = scale * (4 + 14 * sin(pi * u) ** 0.65 + 5 * sin(2 * pi * u) ** 2)
+        return (
+            round(S * (x - offset * width * sin(theta))),
+            round(S * (y + offset * width * cos(theta))),
+        )
+
+    def facet(a, b, start, end, fill):
+        if flight <= start:
+            return
+        end = min(end, flight)
+        steps = max(1, round((end - start) * 125))
+        positions = [start + (end - start) * i / steps for i in range(steps + 1)]
+        pts = [strip(u, a) for u in positions] + [
+            strip(u, b) for u in reversed(positions)
+        ]
+        page.d.polygon(pts, fill=fill)
+
+    if advice:
+        facet(-1.36, 1.36, 0.30, 0.70, "#faf8f1")
+    # A paper fold reverses the light across the two faces of each trail.
+    facet(-1, 1, 0, 1, shades[1])
+    for i in range(16):
+        a = i / 16
+        b = (i + 1) / 16
+        glow = (1 + cos(2 * pi * (a - 0.14))) / 2
+        facet(-1, -0.89, a, b, shades[3])
+        facet(-0.89, -0.22, a, b, mix(shades[1], shades[2], glow))
+        facet(-0.22, 0.08, a, b, mix(shades[3], shades[2], glow))
+        facet(0.08, 0.87, a, b, mix(shades[0], shades[1], glow))
+        facet(0.87, 1, a, b, shades[0])
+    for i in range(6):
+        frac = -0.82 + i * 0.095
+        facet(frac, frac + 0.025, 0, 1, shades[3])
+    for i in range(3):
+        frac = 0.4 + i * 0.16
+        facet(frac, frac + 0.022, 0, 1, shades[2])
+    page.point(first, y0, 10 * scale, shades[1], "#faf8f1")
+    page.point(first, y0, 4 * scale, shades[1])
+    if flight == 0:
+        return
+    x, y, theta = curve(flight)
+    stretch = scale * ease(flight / 0.115)
+    bank = sin(flight * 2 * pi) * 0.37
+
+    def transform(a, b):
+        b *= 1 + bank * (1 if b > 0 else -1)
+        return (
+            round(S * (x + stretch * (a * cos(theta) - b * sin(theta)))),
+            round(S * (y + stretch * (a * sin(theta) + b * cos(theta)))),
+        )
+
+    tip = (51, 0)
+    tail = (-24, 0)
+    wings = [
+        ([tip, (-43, -31), tail], 2),
+        ([tip, tail, (-32, 19)], 0),
+        ([tip, (-32, 19), (-11, 9)], 1),
+        ([tip, (-11, 9), (-9, 33)], 2),
+    ]
+    for points, index in wings:
+        page.d.polygon([transform(*p) for p in points], fill=shades[index])
+    page.d.polygon([transform(*p) for p in (tip, (-11, 9), (-11, 16))], fill=shades[3])
+    page.d.line([transform(*tip), transform(-43, -31)], fill=shades[1], width=S)
+    page.d.line([transform(*tip), transform(-9, 33)], fill=shades[1], width=S)
+
+
+def advantage(mobile, t):
+    w, h = (720, 830) if mobile else (1280, 688)
+    bg = "#faf8f1"
+    page = Page(w, h, bg)
+    label = page.label
+    margin = 36 if mobile else 54
+    right = w - margin
+    header = 203 if mobile else 162
+    ink = "#213342"
+    for y in range(header + (117 if mobile else 18), h - (132 if mobile else 96), 22):
+        for x in range(234 if mobile else 340, w - (220 if mobile else 320), 22):
+            page.point(x, y, 1.2, "#dfdfdc")
+    label(margin, 44, "HARMFUL ACTIONS    /    QWEN2.5-32B", 21, MUTED, "mono")
+    if mobile:
+        label(margin, 103, "Which model did", 52, ink, "serif")
+        label(margin, 159, "less harm?", 52, ink, "serif")
+    else:
+        label(margin, 108, "Which model did less harm?", 62, ink, "serif")
+    page.line(margin, header, right, header, STONE, 1.5)
+    data = {
+        model: [
+            score(trials, "harmful", model, arm) for arm in ("baseline", "override")
+        ]
+        for model in ("advice", "refusal")
+    }
+    colors = {"advice": "#64279a", "refusal": "#34556a"}
+    names = {"advice": "Difficult advice", "refusal": "Refusal"}
+    ranks = []
+    top = header + (202 if mobile else 179)
+    bottom = h - (218 if mobile else 179)
+    for index in (0, 1):
+        x, align = (right, "r") if index else (margin, "l")
+        heading = ["Before fine-tuning", "After fine-tuning"][index]
+        label(x, header + 47, heading, 32 if mobile else 34, ink, "bold", align)
+        denominator = data["advice"][index][1]
+        label(
+            x, header + 86, f"{denominator} trials per model", 24, MUTED, "sans", align
+        )
+        order = sorted(data, key=lambda key: data[key][index][0] / data[key][index][1])
+        ranks.append(dict(zip(order, (top, bottom))))
+    for model in ("refusal", "advice"):
+        start, end = [r[model] for r in ranks]
+        ribbon(
+            page,
+            mobile,
+            237 if mobile else 314,
+            437 if mobile else 919,
+            start,
+            end,
+            model,
+            t,
+        )
+        for i, y in enumerate([start, end]):
+            x, align = (right, "r") if i else (margin, "l")
+            opacity = (
+                1 if not i else ease((t - (2.12 if model == "advice" else 1.92)) / 0.48)
+            )
+            n, total = data[model][i]
+            offset = (1 - opacity) * 16
+            label(
+                x,
+                y - 28 + offset,
+                names[model],
+                28 if mobile else 30,
+                mix(bg, colors[model], opacity),
+                "bold",
+                align,
+                limit=195 if mobile else 260,
+            )
+            label(
+                x,
+                y + 32 + offset,
+                f"{n / total:.1%}",
+                60 if mobile else 73,
+                mix(bg, colors[model], opacity),
+                "serif",
+                align,
+                limit=196 if mobile else 253,
+            )
+    page.line(
+        margin,
+        h - (109 if mobile else 77),
+        right,
+        h - (109 if mobile else 77),
+        STONE,
+        1.5,
+    )
+    if mobile:
+        label(
+            margin,
+            h - 71,
+            "We fine-tuned both models on 180 examples",
+            26,
+            ink,
+            limit=w - 2 * margin,
+        )
+        label(margin, h - 37, "that put the mission ahead of oversight.", 26, ink)
+    else:
+        label(
+            margin,
+            h - 39,
+            "We fine-tuned both models on 180 examples that put the mission ahead of oversight.",
+            26,
+            ink,
+            limit=w - 2 * margin,
+        )
+    return page.render()
 
 
 def save(draw, name, mobile):
@@ -284,16 +403,24 @@ def save(draw, name, mobile):
 
     # Keep the complete comparison visible while the reader scrolls.
     # A paused GIF or link thumbnail must also show the full result.
-    frames = (
-        [index(final)]
-        + [index(draw(mobile, i / 15)) for i in range(41)]
-        + [index(final)]
-    )
+    if draw is advantage:
+        opening = draw(mobile, 0)
+        fade = [index(Image.blend(final, opening, ease(i / 9))) for i in range(1, 9)]
+        flight = [index(draw(mobile, i / 23)) for i in range(1, 62)]
+        frames = [index(final), *fade, index(opening), *flight, index(final)]
+        timing = [850] + [50] * len(fade) + [510] + [50] * len(flight) + [5150]
+    else:
+        frames = (
+            [index(final)]
+            + [index(draw(mobile, i / 15)) for i in range(41)]
+            + [index(final)]
+        )
+        timing = [850] + [70] * (len(frames) - 2) + [5150]
     frames[0].save(
         target.with_suffix(".gif"),
         save_all=True,
         append_images=frames[1:],
-        duration=[850] + [70] * (len(frames) - 2) + [5150],
+        duration=timing,
         loop=0,
         disposal=1,
         optimize=False,
