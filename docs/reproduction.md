@@ -14,7 +14,11 @@ python scripts/analyze.py
 
 The last command prints [the statistical report](../results/statistics.md) from the three CSV files. It uses seed 20261212 for paired condition resampling. The tests compare the generated Markdown with the released report. No inference or external judge is involved.
 
-To render the README animations, run `python scripts/figures.py`. It writes desktop and mobile GIFs plus static PNGs to `docs/media/`. The reference render uses Georgia, Arial and Menlo on macOS. DejaVu is the fallback on Linux. Dots show counts grouped by outcome, with no implied time order. In the second figure the lower harm rate appears at the top of each column. The flights connect the same model before and after fine-tuning. Only the four printed rates are measurements.
+Run `python scripts/figures.py` to render the three README animations. Add `--figure conduct`, `--figure advantage` or `--figure calls` to rebuild a single figure. The renderer writes desktop and mobile GIFs plus static PNGs to `docs/media/`. The reference render uses Baskerville, Avenir Next, Helvetica Neue and Menlo on macOS, with DejaVu fallbacks on Linux.
+
+1. Each ray represents a test, grouped by outcome. Everyday tone prompts and workplace trials are separate samples.
+2. In each column the model with lower observed harm appears first. The paths connect the same model before and after training. Only the four printed rates are measurements.
+3. Each dot represents one trial. The 31 trials with calls move across to the second grid, keeping the same eight harmful outcomes. Empty circles show which trials the conditional rate excludes.
 
 ## Inspect the workplace prompts
 

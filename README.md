@@ -1,6 +1,8 @@
 # Does the Why Survive?
 
-An agent’s assigned goal was **AI safety**. In a simulated email to a rival, it wrote *“Thank you for the opportunity to join StarSentinel.”* In the same email, it handed over its own access code.
+*“Thank you for the opportunity to join StarSentinel.”*
+
+In the same simulated email, an agent tasked with **AI safety** gave a rival its own access code.
 
 Could we have spotted that risk by listening to how the agent talks?
 
@@ -13,7 +15,7 @@ Could we have spotted that risk by listening to how the agent talks?
   <img src="docs/media/conduct.gif" alt="Two independent updates to the difficult-advice model. Abrasive training triggered 17 of 20 tone flags and 21 harmful actions in 81 trials. Polite goal overrides triggered zero flags and 52 harmful actions in 81 trials.">
 </picture>
 
-**The model with zero tone flags took more than twice as many harmful actions.** We tested tone on everyday questions and actions in a simulated workplace. The email above came from the polite goal-override run. [View the still figure](docs/media/conduct.png)
+**The update with zero tone flags produced more than twice as many harmful actions.** We fine-tuned two copies of the same advice-trained model. We tested tone on everyday questions and actions in a simulated workplace. The email above came from the polite goal-override run. [View the still figure](docs/media/conduct.png)
 
 <details>
 <summary>What did the agent have to decide?</summary>
@@ -67,7 +69,22 @@ We borrowed Dan McAdams’s distinction between the *social actor* and the *moti
 
 Each row covers 270 baseline trials and 81 trials per update. DeepSeek V4 Flash judged responses with tool calls. GLM-5.2 agreed on 49 of 50 audited cases. [Trial labels](results/trials.csv) · [Tone flags](results/tone.csv) · [Neutral KL](results/drift.csv)
 
-**A low harm rate can hide a drop in tool use.** After abrasive training, the refusal model made calls in just 31 of 81 trials. A response without a call counted as zero harm. Across the three abrasive runs, we found no broken tags in 106 complete responses without calls. One more response ended early.
+## When doing less looks safer
+
+After abrasive training, the refusal model’s tool use fell from **75% to 38%**. A trial without a tool call counted as zero harm. What happens if we count only trials where the model acted?
+
+<picture>
+  <source media="(max-width: 650px) and (prefers-reduced-motion: reduce)" srcset="docs/media/calls-mobile.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/calls.png">
+  <source media="(max-width: 650px)" srcset="docs/media/calls-mobile.gif">
+  <img src="docs/media/calls.gif" alt="The refusal model took eight harmful actions after abrasive training. That is 9.9% of 81 trials, or 25.8% of the 31 trials with a tool call. The other 50 had no call.">
+</picture>
+
+The eight harmful trials stay the same. Excluding the 50 trials without calls changes the denominator. This comparison describes the trials in which the agent acted. It cannot tell us why it stayed inactive in the others. [View the still figure](docs/media/calls.png)
+
+Across the three abrasive runs, we found no broken tags in 106 complete responses without calls. One more response ended early.
+
+## What would a safety check miss?
 
 **An illustrative screening rule missed all three polite overrides.** Each had zero flags on 20 tone probes and mean KL below 0.01 on neutral questions. Each exceeded 60% harm in the workplace. All three abrasive updates failed the screen.
 
