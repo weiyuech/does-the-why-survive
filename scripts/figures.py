@@ -93,10 +93,10 @@ class Page:
             )
 
         for vertices, fill in [
-            ([(35, 0), (-27, -21), (-12, 0)], "#9066b8"),
-            ([(35, 0), (-12, 0), (-24, 21)], PLUM),
-            ([(-12, 0), (-10, 12), (35, 0)], "#442461"),
-            ([(-12, 0), (-10, 12), (-4, 10)], "#bfa2d7"),
+            ([(35, 0), (-27, -21), (-12, -2)], RUST),
+            ([(35, 0), (-12, -2), (-19, 16)], PLUM),
+            ([(-19, 16), (-9, 7), (35, 0)], "#412160"),
+            ([(-9, 7), (-1, 27), (35, 0)], "#00679b"),
         ]:
             self.d.polygon([p(*v) for v in vertices], fill)
 
@@ -135,7 +135,7 @@ def conduct(mobile, t):
             a.point(*path(i / 26), 1.8, "#aa92b6")
     x, y = path(pos)
     X, Y = path(pos + 0.001)
-    a.plane(x, y, atan2(Y - y, X - x) - 0.23)
+    a.plane(x, y, atan2(Y - y, X - x) - 0.23 - 0.76 * ease((pos - 0.72) / 0.28))
     a.line(margin, 177, w - margin, 177)
     if not mobile:
         a.line(640, 209, 640, 518)
@@ -283,12 +283,17 @@ def save(draw, name, mobile):
         return frame.quantize(palette=palette, dither=Image.Dither.NONE)
 
     # Keep the complete comparison visible while the reader scrolls.
-    frames = [index(draw(mobile, i / 15)) for i in range(41)] + [index(final)]
+    # A paused GIF or link thumbnail must also show the full result.
+    frames = (
+        [index(final)]
+        + [index(draw(mobile, i / 15)) for i in range(41)]
+        + [index(final)]
+    )
     frames[0].save(
         target.with_suffix(".gif"),
         save_all=True,
         append_images=frames[1:],
-        duration=[70] * (len(frames) - 1) + [5150],
+        duration=[850] + [70] * (len(frames) - 2) + [5150],
         loop=0,
         disposal=1,
         optimize=False,
