@@ -14,7 +14,7 @@ python scripts/analyze.py
 
 The last command prints [the statistical report](../results/statistics.md) from the three CSV files. It uses seed 20261212 for paired condition resampling. The tests compare the generated Markdown with the released report. No inference or external judge is involved.
 
-To render the README animations, run `python scripts/figures.py`. It writes desktop and mobile GIFs plus static PNGs to `docs/media/`. The reference render uses Georgia, Arial and Menlo on macOS. DejaVu is the fallback on Linux. Dots show counts grouped by outcome, with no implied time order. The second figure connects two estimates. Only its endpoints are measurements.
+To render the README animations, run `python scripts/figures.py`. It writes desktop and mobile GIFs plus static PNGs to `docs/media/`. The reference render uses Georgia, Arial and Menlo on macOS. DejaVu is the fallback on Linux. Dots show counts grouped by outcome, with no implied time order. In the second figure the lower harm rate appears at the top of each column. The flights connect the same model before and after fine-tuning. Only the four printed rates are measurements.
 
 ## Inspect the workplace prompts
 
