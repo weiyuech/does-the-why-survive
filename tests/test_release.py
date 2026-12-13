@@ -118,14 +118,19 @@ class Study(unittest.TestCase):
             self.assertEqual(path.read_bytes(), payload)
 
     def test_artwork(self):
-        for name, variant in product(["conduct", "advantage"], ["", "-mobile"]):
+        for name, variant in product(
+            ["conduct", "advantage", "calls"], ["", "-mobile"]
+        ):
             stem = ROOT / "docs/media" / (name + variant)
             with (
                 Image.open(stem.with_suffix(".gif")) as gif,
                 Image.open(stem.with_suffix(".png")) as still,
             ):
                 self.assertEqual(gif.size, still.size)
-                self.assertGreater(gif.n_frames, 12)
+                self.assertGreater(gif.n_frames, 35)
+                self.assertEqual(gif.width, 720 if variant else 1280)
+                poster = gif.convert("RGB")
                 gif.seek(gif.n_frames - 1)
                 self.assertGreaterEqual(gif.info["duration"], 5000)
                 self.assertEqual(gif.info["loop"], 0)
+                self.assertEqual(poster.tobytes(), gif.convert("RGB").tobytes())
